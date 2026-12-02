@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: campus-lost-and-found
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 --threads 8 lostfound:app
